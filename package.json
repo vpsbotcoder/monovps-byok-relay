@@ -1,0 +1,50 @@
+{
+  "name": "monovps-byok-relay",
+  "version": "1.5.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node --test --test-concurrency=2 test/*.test.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "~4.82.2",
+    "typescript": "^5.5.4",
+    "@cloudflare/workers-types": "4.20260410.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "CLOUD_API_TOKEN": {
+        "description": "Cloud API token for the selected provider. Stored in your Cloudflare account."
+      },
+      "MONOVPS_PUBLIC_KEY": {
+        "description": "Base64 Ed25519 public key from Monovps. Separate rotation keys with commas."
+      },
+      "ALLOWED_PLANS": {
+        "description": "Comma-separated native IDs of server plans you authorize."
+      },
+      "ALLOWED_REGIONS": {
+        "description": "Comma-separated native IDs of regions you authorize."
+      },
+      "ALLOW_RECOVERY_POINTS": {
+        "description": "Set to true to allow billable snapshots, scheduled backups, and restores."
+      },
+      "LEASE_ONLY": {
+        "description": "Set to true to restrict this Worker to leases and their required provider operations."
+      },
+      "HETZNER_SENTINEL_ID": {
+        "description": "For Hetzner, the ID of your empty identity placement group."
+      },
+      "MONOVPS_CONNECTION_ID": {
+        "description": "Connection ID displayed in the Monovps dashboard for your tenant."
+      }
+    }
+  },
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24"
+  }
+}
